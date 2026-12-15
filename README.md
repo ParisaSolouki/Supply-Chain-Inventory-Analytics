@@ -28,6 +28,16 @@ The analytical workflow covers data profiling, data cleaning, data quality valid
 
 ---
 
+### Project Documentation
+
+For a detailed understanding of the analytical methodology, technical implementation, and validation procedures, explore the following documents:
+
+- [Technical Documentation](documentation/Technical_Documentation.md) — Data preparation, validation methodology, data modeling, KPI development, analytical decisions, and report implementation.
+
+- [Validation & DAX Appendix](documentation/Validation_and_DAX_Appendix.md) — Detailed data quality checks, inventory reconciliation, transaction-level investigations, DAX calculations, and KPI validation results.
+
+---
+
 ## Business Objectives
 
 The project addresses four core business areas:
@@ -86,7 +96,7 @@ The dataset contains interconnected operational records covering procurement, su
 | `inventory_movements` | 138,436 | Receipts, sales, transfers, and inventory adjustments |
 | **Total** | **243,165** | |
 
-The recorded dataset version used for this project is v1.0.0, although the original download metadata is unavailable for independent confirmation. The publisher currently provides v1.0.1 under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/).
+The recorded dataset version used for this project is v1.0.0, although the original download metadata is unavailable for independent confirmation. The publisher provides v1.0.1 under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/).
 
 All financial values are presented in the dataset's unspecified monetary units.
 
@@ -188,6 +198,8 @@ The investigation involved:
 
 This approach helped distinguish ending stock balances from transaction-level running stock and supported a more detailed investigation of inventory exceptions.
 
+Further details, including the transaction-level case study and validation results, are available in the [Validation & DAX Appendix](documentation/Validation_and_DAX_Appendix.md).
+
 ---
 
 ## Data Modeling
@@ -224,6 +236,8 @@ December was excluded from the comparative reporting period because purchase ord
 
 This ensured consistent calendar coverage across the three reporting years without removing December records from the underlying dataset.
 
+Additional modeling decisions and their rationale are documented in the [Technical Documentation](documentation/Technical_Documentation.md).
+
 ---
 
 ## DAX & KPI Development
@@ -252,7 +266,7 @@ DAX measures were developed to calculate business metrics, support dynamic filte
 
 ### Selected DAX Measures
 
-**Total Purchase Order Value**
+#### Total Purchase Order Value
 
 Calculates the monetary value of purchase orders by multiplying ordered quantities by their corresponding unit costs at the order-line level.
 
@@ -265,7 +279,7 @@ SUMX(
 )
 ```
 
-**Outstanding PO Value**
+#### Outstanding PO Value
 
 Calculates the remaining monetary value of unreceived quantities for open and partially received purchase orders.
 
@@ -288,7 +302,7 @@ CALCULATE(
 
 The use of `KEEPFILTERS` ensures that existing purchase order status selections are preserved, enabling accurate breakdowns of outstanding value by status.
 
-**Closing Stock**
+#### Closing Stock
 
 Calculates inventory at the selected period end by combining opening stock with cumulative inventory movements.
 
@@ -316,7 +330,7 @@ RETURN
     InitialStock + CumulativeMovement
 ```
 
-**On-Time Delivery Rate**
+#### On-Time Delivery Rate
 
 Calculates the proportion of eligible received purchase orders delivered on or before their expected delivery date.
 
@@ -328,7 +342,7 @@ DIVIDE(
 )
 ```
 
-**Total Transfers**
+#### Total Transfers
 
 Counts distinct transfer identifiers rather than movement records to avoid counting the departure and arrival of the same transfer as two separate transfers.
 
@@ -341,6 +355,8 @@ CALCULATE(
     inventory_movements[movement_type] = "transfer"
 )
 ```
+
+Additional DAX measures, calculation refinements, business logic, and validation results are available in the [Validation & DAX Appendix](documentation/Validation_and_DAX_Appendix.md).
 
 ---
 
@@ -360,6 +376,8 @@ Validation activities included:
 - Reviewing year-over-year comparisons across consistent reporting periods.
 
 The results of these checks informed subsequent calculation refinements and modeling decisions.
+
+Detailed validation procedures and numerical reconciliation results are documented in the [Validation & DAX Appendix](documentation/Validation_and_DAX_Appendix.md).
 
 ---
 
@@ -571,19 +589,27 @@ Supply-Chain-Inventory-Analytics/
 ├── README.md
 ├── Supply_Chain_Inventory_Analytics.pbix
 │
-└── dashboards/
-    ├── 01_Procurement.png
-    ├── 02_Inventory.png
-    ├── 03_Supplier_Performance.png
-    └── 04_Warehouse_Operations.png
+├── dashboards/
+│   ├── 01_Procurement.png
+│   ├── 02_Inventory.png
+│   ├── 03_Supplier_Performance.png
+│   └── 04_Warehouse_Operations.png
+│
+└── documentation/
+    ├── Technical_Documentation.md
+    └── Validation_and_DAX_Appendix.md
 ```
+
+---
 
 ## How to Explore the Project
 
-1. Download the `Supply_Chain_Inventory_Analytics.pbix` file from this repository.
+1. Download the [Power BI Report](Supply_Chain_Inventory_Analytics.pbix) from this repository.
 2. Open the file using Power BI Desktop.
 3. Navigate between the four report pages using the built-in navigation menu.
 4. Use the available year, supplier, product, and warehouse filters to explore the analytical results.
+5. Review the [Technical Documentation](documentation/Technical_Documentation.md) for the analytical methodology and implementation details.
+6. Explore the [Validation & DAX Appendix](documentation/Validation_and_DAX_Appendix.md) for detailed calculations, data quality checks, and KPI validation results.
 
 Static dashboard previews are available in this README and in the `dashboards` directory.
 
