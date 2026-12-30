@@ -43,8 +43,7 @@ This appendix documents recorded data-quality checks, reconciliation results, a 
 | 17 | `PO_Warehouse_Integrity_Check` | Every PO warehouse exists | Merge Left Anti | No unmatched IDs reported | Complete export unavailable. |
 | 18 | `Opening_Product_Integrity_Check` | Every opening-balance product exists | Merge Left Anti | No unmatched IDs reported | Complete export unavailable. |
 | 19 | `Opening_Warehouse_Integrity_Check` | Every opening-balance warehouse exists | Merge Left Anti | No unmatched IDs reported | Complete export unavailable. |
-| 20 | `Product_Supplier_Integrity_Check` | Every product’s listed supplier exists | Merge Left Anti | No unmatched IDs reported | Complete export unavailable. This validates reference presence, **not** actual order-supplier attribution. |
-
+| 20 | `Product_Supplier_Integrity_Check` | Every product’s listed supplier exists | Merge Left Anti | No unmatched IDs reported | This validates reference presence, **not** actual order-supplier attribution. |
 **Methodological note:** A zero-row Left Anti result proves no orphan keys for the evaluated input/key combination. It does not imply the connected financial and inventory measures are correct by itself.
 
 ### Stock calculation and investigation queries
