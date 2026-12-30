@@ -1,6 +1,6 @@
 # Supply Chain & Inventory Analytics — Technical Documentation
 
-[Project overview](../README.md) | [Validation & DAX appendix](Validation_and_DAX_Appendix.md) | [Power BI report](../Supply_Chain_Inventory_Analytics.pbix)
+[Project overview](README.md) | [Validation & DAX appendix](Validation_and_DAX_Appendix.md) | [Power BI report](Supply_Chain_Inventory_Analytics.pbix)
 
 ## 1. Scope and analytical approach
 
@@ -10,7 +10,7 @@ This document describes the recorded implementation and analytical decisions. Th
 
 ## 2. Source data and grain
 
-The dataset is attributed to Analytics Engineering (see [dataset attribution](../README.md#dataset-attribution)). The recorded source version is v1.0.0; original release metadata is not available for confirmation. Financial amounts are expressed in unspecified dataset monetary units.
+The dataset is attributed to Analytics Engineering (see [dataset attribution](README.md#dataset-attribution)). The recorded source version is v1.0.0; original release metadata is not available for confirmation. Financial amounts are expressed in unspecified dataset monetary units.
 
 | Source table | Rows | Grain |
 |---|---:|---|
@@ -153,7 +153,7 @@ The report uses a consistent navy/teal navigator, KPI hierarchy, conditional for
 
 ## 9. Analytical findings and recommendations
 
-The published [README](../README.md#dashboard-previews) contains the four report previews and detailed Jan–Nov 2025 findings. The main operational follow-up areas are outstanding purchase orders, local stock exceptions, supplier delivery reliability and stock allocation across warehouses. Recommended actions include checking order age and due dates, validating transaction records, reviewing high-spend supplier performance and evaluating redistribution options. These are analytical recommendations, not implemented operational interventions or measured savings.
+The published [README](README.md#dashboard-previews) contains the four report previews and detailed Jan–Nov 2025 findings. The main operational follow-up areas are outstanding purchase orders, local stock exceptions, supplier delivery reliability and stock allocation across warehouses. Recommended actions include checking order age and due dates, validating transaction records, reviewing high-spend supplier performance and evaluating redistribution options. These are analytical recommendations, not implemented operational interventions or measured savings.
 
 ## 10. Limitations and interpretation
 
@@ -169,6 +169,6 @@ The published [README](../README.md#dashboard-previews) contains the four report
 
 ## 11. Deliverables
 
-- [Interactive Power BI report](../Supply_Chain_Inventory_Analytics.pbix)
-- [Dashboard previews](../README.md#dashboard-previews)
+- [Interactive Power BI report](Supply_Chain_Inventory_Analytics.pbix)
+- [Dashboard previews](README.md#dashboard-previews)
 - [Validation register, stock case study and DAX reference](Validation_and_DAX_Appendix.md)
