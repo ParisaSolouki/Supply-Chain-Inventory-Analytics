@@ -32,9 +32,9 @@ The analytical workflow covers data profiling, data cleaning, data quality valid
 
 For a detailed understanding of the analytical methodology, technical implementation, and validation procedures, explore the following documents:
 
-- [Technical Documentation](documentation/Technical_Documentation.md) — Data preparation, validation methodology, data modeling, KPI development, analytical decisions, and report implementation.
+- [Technical Documentation](Technical_Documentation.md) — Data preparation, validation methodology, data modeling, KPI development, analytical decisions, and report implementation.
 
-- [Validation & DAX Appendix](documentation/Validation_and_DAX_Appendix.md) — Detailed data quality checks, inventory reconciliation, transaction-level investigations, DAX calculations, and KPI validation results.
+- [Validation & DAX Appendix](Validation_and_DAX_Appendix.md) — Detailed data quality checks, inventory reconciliation, transaction-level investigations, DAX calculations, and KPI validation results.
 
 ---
 
@@ -198,7 +198,7 @@ The investigation involved:
 
 This approach helped distinguish ending stock balances from transaction-level running stock and supported a more detailed investigation of inventory exceptions.
 
-Further details, including the transaction-level case study and validation results, are available in the [Validation & DAX Appendix](documentation/Validation_and_DAX_Appendix.md).
+Further details, including the transaction-level case study and validation results, are available in the [Validation & DAX Appendix](Validation_and_DAX_Appendix.md).
 
 ---
 
@@ -236,7 +236,7 @@ December was excluded from the comparative reporting period because purchase ord
 
 This ensured consistent calendar coverage across the three reporting years without removing December records from the underlying dataset.
 
-Additional modeling decisions and their rationale are documented in the [Technical Documentation](documentation/Technical_Documentation.md).
+Additional modeling decisions and their rationale are documented in the [Technical Documentation](Technical_Documentation.md).
 
 ---
 
@@ -356,7 +356,7 @@ CALCULATE(
 )
 ```
 
-Additional DAX measures, calculation refinements, business logic, and validation results are available in the [Validation & DAX Appendix](documentation/Validation_and_DAX_Appendix.md).
+Additional DAX measures, calculation refinements, business logic, and validation results are available in the [Validation & DAX Appendix](Validation_and_DAX_Appendix.md).
 
 ---
 
@@ -377,7 +377,7 @@ Validation activities included:
 
 The results of these checks informed subsequent calculation refinements and modeling decisions.
 
-Detailed validation procedures and numerical reconciliation results are documented in the [Validation & DAX Appendix](documentation/Validation_and_DAX_Appendix.md).
+Detailed validation procedures and numerical reconciliation results are documented in the [Validation & DAX Appendix](Validation_and_DAX_Appendix.md).
 
 ---
 
@@ -588,16 +588,14 @@ Supply-Chain-Inventory-Analytics/
 │
 ├── README.md
 ├── Supply_Chain_Inventory_Analytics.pbix
+├── Technical_Documentation.md
+├── Validation_and_DAX_Appendix.md
 │
-├── dashboards/
-│   ├── 01_Procurement.png
-│   ├── 02_Inventory.png
-│   ├── 03_Supplier_Performance.png
-│   └── 04_Warehouse_Operations.png
-│
-└── documentation/
-    ├── Technical_Documentation.md
-    └── Validation_and_DAX_Appendix.md
+└── dashboards/
+    ├── 01_Procurement.png
+    ├── 02_Inventory.png
+    ├── 03_Supplier_Performance.png
+    └── 04_Warehouse_Operations.png
 ```
 
 ---
@@ -608,8 +606,8 @@ Supply-Chain-Inventory-Analytics/
 2. Open the file using Power BI Desktop.
 3. Navigate between the four report pages using the built-in navigation menu.
 4. Use the available year, supplier, product, and warehouse filters to explore the analytical results.
-5. Review the [Technical Documentation](documentation/Technical_Documentation.md) for the analytical methodology and implementation details.
-6. Explore the [Validation & DAX Appendix](documentation/Validation_and_DAX_Appendix.md) for detailed calculations, data quality checks, and KPI validation results.
+5. Review the [Technical Documentation](Technical_Documentation.md) for the analytical methodology and implementation details.
+6. Explore the [Validation & DAX Appendix](Validation_and_DAX_Appendix.md) for detailed calculations, data quality checks, and KPI validation results.
 
 Static dashboard previews are available in this README and in the `dashboards` directory.
 
