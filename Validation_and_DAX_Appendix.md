@@ -1,6 +1,6 @@
 # Supply Chain & Inventory Analytics — Validation & DAX Appendix
 
-[Project overview](../README.md) | [Technical documentation](Technical_Documentation.md) | [Power BI report](../Supply_Chain_Inventory_Analytics.pbix)
+[Project overview](README.md) | [Technical documentation](Technical_Documentation.md) | [Power BI report](Supply_Chain_Inventory_Analytics.pbix)
 
 This appendix documents recorded data-quality checks, reconciliation results, a transaction-level stock investigation and selected DAX measures. Results refer to the full 2023–2025 dataset unless a Jan–Nov reporting filter is explicitly stated. Checks with incomplete detailed outputs are qualified accordingly. The formulas are selected project expressions, not a complete model export or independent audit.
 
@@ -43,7 +43,7 @@ This appendix documents recorded data-quality checks, reconciliation results, a 
 | 17 | `PO_Warehouse_Integrity_Check` | Every PO warehouse exists | Merge Left Anti | No unmatched IDs reported | Complete export unavailable. |
 | 18 | `Opening_Product_Integrity_Check` | Every opening-balance product exists | Merge Left Anti | No unmatched IDs reported | Complete export unavailable. |
 | 19 | `Opening_Warehouse_Integrity_Check` | Every opening-balance warehouse exists | Merge Left Anti | No unmatched IDs reported | Complete export unavailable. |
-| 20 | `Product_Supplier_Integrity_Check` | Every product’s listed supplier exists | Merge Left Anti | No unmatched IDs reported | This validates reference presence, **not** actual order-supplier attribution. |
+| 20 | `Product_Supplier_Integrity_Check` | Every product’s listed supplier exists | Merge Left Anti | No unmatched IDs reported | Complete export unavailable. This validates reference presence, **not** actual order-supplier attribution. |
 
 **Methodological note:** A zero-row Left Anti result proves no orphan keys for the evaluated input/key combination. It does not imply the connected financial and inventory measures are correct by itself.
 
@@ -345,7 +345,7 @@ COALESCE(
 )
 ```
 
-**Code not documented here:** `[Stock vs Reorder Gap]` definition, complete `Dim_Date` generation, other inventory visual/text/formatting measures. 
+**Code not documented here:** `[Stock vs Reorder Gap]` definition, complete `Dim_Date` generation, other inventory visual/text/formatting measures.
 
 ### 5.5 Supplier measures
 
